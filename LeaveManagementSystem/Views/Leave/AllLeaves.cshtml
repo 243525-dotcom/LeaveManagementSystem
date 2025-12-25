@@ -1,0 +1,46 @@
+﻿@model IEnumerable<LeaveManagementSystem.Models.LeaveModel>
+@{
+    ViewData["Title"] = "All Leave Requests";
+}
+
+<h2>All Leave Requests</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Type</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var leave in Model)
+        {
+            <tr>
+                <td>@leave.Employee.Name</td>
+                <td>@leave.LeaveType</td>
+                <td>@leave.StartDate.ToShortDateString()</td>
+                <td>@leave.EndDate.ToShortDateString()</td>
+                <td>@leave.Reason</td>
+                <td>
+                    <span class="badge
+                            @(leave.Status == "Pending" ? "bg-warning" :
+                                                    leave.Status == "Approved" ? "bg-success" : "bg-danger")">
+                    @leave.Status
+                </span>
+            </td>
+            <td>
+                @if (leave.Status == "Pending")
+                    {
+                        <a class="btn btn-sm btn-success" href="/Leave/Approve/@leave.LeaveId">Approve</a>
+                        <a class="btn btn-sm btn-danger" href="/Leave/Reject/@leave.LeaveId">Reject</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
